@@ -1,0 +1,25 @@
+---
+- name: Installation of docker and its services
+  hosts: all
+  become: true
+
+  tasks:
+    - name: Install docker
+      apt:
+        name: docker.io
+        state: present
+        update_cache: yes
+
+    - name: Start Docker service
+      service:
+        name: docker
+        state: started
+        enabled: true
+
+    - name: Verify the docker installation
+      command: docker --version
+      register: docker_version
+
+    - name: Display docker version
+      debug:
+        var: docker_version.stdout

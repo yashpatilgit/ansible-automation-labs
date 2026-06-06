@@ -1,0 +1,8 @@
+---
+- name: run df command
+  hosts: all
+  become: true
+
+  tasks:
+    - name: running the command
+      command: df -h

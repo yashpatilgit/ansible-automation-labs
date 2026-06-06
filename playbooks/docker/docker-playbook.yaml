@@ -1,0 +1,9 @@
+###Configuring Docker in the Managed nodes through ansible-galaxy roles
+
+---
+- hosts: all
+  become: true
+  roles:
+    - bsmeding.librechat_docker 
+
+

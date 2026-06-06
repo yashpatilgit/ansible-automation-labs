@@ -1,0 +1,15 @@
+---
+ - hosts: all
+   become: true
+
+   tasks:
+     - name: Install Packages
+       apt:
+         name:
+            - vim
+            - tree
+         state: present
+         update_cache: yes
+
+
+

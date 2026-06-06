@@ -1,0 +1,18 @@
+---
+- name: Enabling provisioning in S3 bucket
+  hosts: localhost
+  gather_facts: false
+
+  tasks:
+    - name: List all S3 buckets
+      amazon.aws.s3_bucket_info:
+      register: result
+
+    - debug:
+        var: result
+
+    - name: Enable versioning
+      amazon.aws.s3_bucket:
+        name: "{{ item.name }}"
+        versioning: yes
+      loop: "{{ result.buckets }}"
